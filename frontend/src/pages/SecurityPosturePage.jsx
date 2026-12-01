@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { scannerApi } from '../services/api';
 import {
@@ -62,7 +62,7 @@ export const SecurityPosturePage = () => {
     { name: 'Critical', value: 0, color: '#ef4444' },
     { name: 'High', value: 2, color: '#f43f5e' },
     { name: 'Medium', value: 3, color: '#f59e0b' },
-    { name: 'Low', value: 2, color: '#00f0ff' },
+    { name: 'Low', value: 2, color: '#3b82f6' },
   ];
 
   const defaultMockFindings = [
@@ -170,8 +170,8 @@ export const SecurityPosturePage = () => {
           AWS Core: <span className="text-amber-400 font-bold">78%</span>
         </span>
         <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-2 flex-shrink-0">
-          <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-          Azure DC: <span className="text-cyan-400 font-bold">86%</span>
+          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+          Azure DC: <span className="text-blue-400 font-bold">86%</span>
         </span>
         <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-2 flex-shrink-0">
           <span className="w-2 h-2 rounded-full bg-purple-400"></span>
@@ -182,8 +182,8 @@ export const SecurityPosturePage = () => {
           Vault IAM: <span className="text-emerald-400 font-bold">99%</span>
         </span>
         <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-2 flex-shrink-0">
-          <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-          Edge Ingress: <span className="text-cyan-400 font-bold">91%</span>
+          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+          Edge Ingress: <span className="text-blue-400 font-bold">91%</span>
         </span>
       </div>
 
@@ -196,7 +196,7 @@ export const SecurityPosturePage = () => {
           </span>
           <span className="text-slate-400">CLUSTER TARGET: <span className="text-slate-200 font-bold">LOCAL LAB / US-EAST-SIM</span></span>
           <span className="text-slate-600">|</span>
-          <span className="text-slate-400">BENCHMARK: <span className="text-cyan-400">CIS-CLOUD-BENCHMARK-V1.4</span></span>
+          <span className="text-slate-400">BENCHMARK: <span className="text-blue-400">CIS-CLOUD-BENCHMARK-V1.4</span></span>
         </div>
         <div className="flex items-center gap-3 text-slate-500">
           <span>LATENCY: 18ms</span>
@@ -237,9 +237,9 @@ export const SecurityPosturePage = () => {
       </div>
 
       {scanMessage && (
-        <div className="p-3 rounded-lg bg-cyan-950/80 border border-cyan-500/50 text-cyan-200 text-xs font-mono animate-fadeIn flex items-center justify-between">
+        <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/40 text-blue-300 text-xs font-mono animate-fadeIn flex items-center justify-between">
           <span>{scanMessage}</span>
-          <span className="text-[10px] text-cyan-400 font-bold">SIEM Stream Active</span>
+          <span className="text-[10px] text-blue-400 font-bold">SIEM Stream Active</span>
         </div>
       )}
 
@@ -259,7 +259,7 @@ export const SecurityPosturePage = () => {
 
         <div className="cyber-card p-4 rounded-xl">
           <span className="text-[11px] font-mono text-slate-400 block mb-1">POLICIES EVALUATED</span>
-          <p className="font-heading text-2xl font-bold text-cyan-400">32 <span className="text-xs font-mono text-slate-400">Rules Evaluated</span></p>
+          <p className="font-heading text-2xl font-bold text-blue-400">32 <span className="text-xs font-mono text-slate-400">Rules Evaluated</span></p>
           <span className="text-[10px] text-slate-500 font-mono mt-1 block">Coverage: IAM, Storage, Ingress</span>
         </div>
 
@@ -313,8 +313,8 @@ export const SecurityPosturePage = () => {
               <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500"></span> Medium</span>
               <span className="font-bold">3</span>
             </div>
-            <div className="flex items-center justify-between text-cyan-400">
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-cyan-400"></span> Low</span>
+            <div className="flex items-center justify-between text-blue-400">
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500"></span> Low</span>
               <span className="font-bold">2</span>
             </div>
             <div className="flex items-center justify-between text-slate-500">
@@ -335,20 +335,20 @@ export const SecurityPosturePage = () => {
             <div>
               <div className="flex justify-between text-[11px] mb-1">
                 <span className="text-slate-300">Access Control (IAM)</span>
-                <span className="text-cyan-400">2 findings</span>
+                <span className="text-blue-400">2 findings</span>
               </div>
               <div className="w-full h-1.5 rounded-full bg-slate-800">
-                <div className="h-full bg-cyan-400 rounded-full" style={{ width: '65%' }}></div>
+                <div className="h-full bg-blue-500 rounded-full" style={{ width: '65%' }}></div>
               </div>
             </div>
 
             <div>
               <div className="flex justify-between text-[11px] mb-1">
                 <span className="text-slate-300">Network Exposure (Ingress)</span>
-                <span className="text-cyan-400">2 findings</span>
+                <span className="text-blue-400">2 findings</span>
               </div>
               <div className="w-full h-1.5 rounded-full bg-slate-800">
-                <div className="h-full bg-cyan-400 rounded-full" style={{ width: '65%' }}></div>
+                <div className="h-full bg-blue-500 rounded-full" style={{ width: '65%' }}></div>
               </div>
             </div>
 
@@ -416,7 +416,7 @@ export const SecurityPosturePage = () => {
 
           <button
             onClick={() => navigate('/remediation')}
-            className="w-full btn-cyber-dark text-xs justify-center py-2 mt-4 hover:border-cyan-500/50"
+            className="w-full btn-cyber-dark text-xs justify-center py-2 mt-4 hover:border-blue-500/40"
           >
             <span>Inspect Rule Catalog</span>
             <ArrowRight size={13} />
@@ -470,7 +470,7 @@ export const SecurityPosturePage = () => {
             <tbody>
               {filtered.map((item) => (
                 <tr key={item.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="font-mono text-cyan-400 font-bold text-xs">{item.id}</td>
+                  <td className="font-mono text-blue-400 font-bold text-xs">{item.id}</td>
                   <td className="font-mono text-slate-400 text-xs">{item.ruleId}</td>
                   <td className="font-medium text-slate-200 text-xs">{item.title}</td>
                   <td>

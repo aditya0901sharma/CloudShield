@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { auditApi } from '../services/api';
 import {
   FileText,
@@ -166,7 +166,7 @@ export const AuditLogsPage = () => {
             disabled={verifying}
             className="btn-cyber-dark text-xs"
           >
-            <Shield size={14} className={verifying ? 'animate-spin text-cyan-400' : 'text-emerald-400'} />
+            <Shield size={14} className={verifying ? 'animate-spin text-blue-400' : 'text-emerald-400'} />
             <span>Verify Cryptographic Hashes</span>
           </button>
           <button className="btn-cyan text-xs">
@@ -189,7 +189,7 @@ export const AuditLogsPage = () => {
           <span className="text-[11px] font-mono text-slate-400 block mb-1">TOTAL RECORDED EVENTS</span>
           <p className="font-heading text-2xl font-bold text-white">4,829</p>
           <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
-            <span className="text-cyan-400">+142 today</span>
+            <span className="text-blue-400">+142 today</span>
             <span>99.999% Ingestion</span>
           </div>
         </div>
@@ -202,7 +202,7 @@ export const AuditLogsPage = () => {
 
         <div className="cyber-card p-4 rounded-xl">
           <span className="text-[11px] font-mono text-slate-400 block mb-1">REMEDIATION EXECUTIONS</span>
-          <p className="font-heading text-2xl font-bold text-cyan-400">32</p>
+          <p className="font-heading text-2xl font-bold text-blue-400">32</p>
           <span className="text-[10px] text-emerald-400 font-mono mt-1 block">28 OK • 2 appvd • 2 rolled back (93.8%)</span>
         </div>
 
@@ -229,13 +229,13 @@ export const AuditLogsPage = () => {
         <div className="flex items-center gap-2 text-xs font-mono">
           <button
             onClick={() => setQuickFilter('all')}
-            className={`px-2.5 py-1 rounded ${quickFilter === 'all' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-white'}`}
+            className={`px-2.5 py-1 rounded ${quickFilter === 'all' ? 'bg-blue-500/15 text-blue-400 border border-blue-500/35' : 'text-slate-400 hover:text-white'}`}
           >
             All Events
           </button>
           <button
             onClick={() => setQuickFilter('remediation')}
-            className={`px-2.5 py-1 rounded ${quickFilter === 'remediation' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-white'}`}
+            className={`px-2.5 py-1 rounded ${quickFilter === 'remediation' ? 'bg-blue-500/15 text-blue-400 border border-blue-500/35' : 'text-slate-400 hover:text-white'}`}
           >
             Only Remediation
           </button>
@@ -277,14 +277,14 @@ export const AuditLogsPage = () => {
                       key={evt.id}
                       onClick={() => setSelectedEventId(evt.id)}
                       className={`cursor-pointer transition-colors ${
-                        isSelected ? 'bg-cyan-950/40 border-l-2 border-l-cyan-400' : 'hover:bg-slate-800/40'
+                        isSelected ? 'bg-blue-500/10 border-l-2 border-l-blue-500' : 'hover:bg-slate-800/40'
                       }`}
                     >
                       <td>
                         <p className="font-mono text-slate-300 text-xs">{evt.time}</p>
                         <p className="text-[10px] text-slate-500 font-mono">{evt.ago}</p>
                       </td>
-                      <td className="font-mono text-cyan-400 font-bold text-xs">{evt.id}</td>
+                      <td className="font-mono text-blue-400 font-bold text-xs">{evt.id}</td>
                       <td>
                         <p className="font-medium text-slate-200 text-xs">{evt.actor}</p>
                         <p className="text-[10px] text-slate-500 font-mono">{evt.role}</p>
@@ -303,7 +303,7 @@ export const AuditLogsPage = () => {
 
         {/* Right: Sealed in Merkle Tree Inspector */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="cyber-card p-5 rounded-xl border-cyan-500/30">
+          <div className="cyber-card p-5 rounded-xl border-blue-500/25">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div>
                 <span className="text-[10px] font-mono text-slate-400 block uppercase font-bold tracking-widest">
@@ -335,7 +335,7 @@ export const AuditLogsPage = () => {
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">ACTION PROTOCOL</span>
-                  <span className="text-cyan-400 font-bold">{activeEvt.action}</span>
+                  <span className="text-blue-400 font-bold">{activeEvt.action}</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">MFA AUTHORIZATION</span>
@@ -348,12 +348,12 @@ export const AuditLogsPage = () => {
             <div className="space-y-1.5 my-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-slate-400 flex items-center gap-1">
-                  <Terminal size={12} className="text-cyan-400" />
+                  <Terminal size={12} className="text-blue-400" />
                   EXECUTED CLI PROBE COMMAND
                 </span>
                 <button
                   onClick={() => handleCopyCommand(activeEvt.command)}
-                  className="text-cyan-400 hover:text-cyan-300 text-[11px] flex items-center gap-1"
+                  className="text-blue-400 hover:text-blue-400 text-[11px] flex items-center gap-1"
                 >
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -373,7 +373,7 @@ export const AuditLogsPage = () => {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Block Height:</span>
-                <span className="text-cyan-400">{activeEvt.blockHeight}</span>
+                <span className="text-blue-400">{activeEvt.blockHeight}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Prev Block Hash:</span>
@@ -390,7 +390,7 @@ export const AuditLogsPage = () => {
               <span className="text-[10px] text-slate-500 uppercase font-bold font-mono block">
                 STRUCTURED LEDGER EVENT (JSON-LD)
               </span>
-              <pre className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-300 overflow-x-auto max-h-36">
+              <pre className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-mono text-blue-400 overflow-x-auto max-h-36">
 {`{
   "@context": "https://w3id.org/security/v2",
   "eventId": "${activeEvt.id}",

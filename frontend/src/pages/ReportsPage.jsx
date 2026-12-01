@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   BarChart3,
   Download,
@@ -59,8 +59,8 @@ export const ReportsPage = () => {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span className="text-xs font-mono font-bold tracking-wider text-cyan-400 uppercase">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+            <span className="text-xs font-mono font-bold tracking-wider text-blue-400 uppercase">
               SEC-OPS ANALYTICS ENGINE // TELEMETRY REPORTING
             </span>
           </div>
@@ -74,7 +74,7 @@ export const ReportsPage = () => {
 
         <div className="flex items-center gap-2.5 text-xs font-mono">
           <div className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 flex items-center gap-2">
-            <Calendar size={13} className="text-cyan-400" />
+            <Calendar size={13} className="text-blue-400" />
             <span>Trailing 30D / Auto-Sync</span>
           </div>
           <button className="btn-cyber-dark text-xs">
@@ -88,9 +88,9 @@ export const ReportsPage = () => {
       </div>
 
       {downloadMsg && (
-        <div className="p-3 rounded-lg bg-cyan-950/80 border border-cyan-500/50 text-cyan-200 text-xs font-mono flex items-center justify-between animate-fadeIn">
+        <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/40 text-blue-300 text-xs font-mono flex items-center justify-between animate-fadeIn">
           <span>{downloadMsg}</span>
-          <span className="text-[10px] text-cyan-400 font-bold uppercase">SHA-256 Digest Attached</span>
+          <span className="text-[10px] text-blue-400 font-bold uppercase">SHA-256 Digest Attached</span>
         </div>
       )}
 
@@ -99,19 +99,19 @@ export const ReportsPage = () => {
         <div className="cyber-card p-4 rounded-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
             <span className="text-[11px] font-mono font-semibold uppercase">MEAN TIME TO REMEDIATE</span>
-            <Clock size={13} className="text-cyan-400" />
+            <Clock size={13} className="text-blue-400" />
           </div>
           <p className="font-heading text-2xl font-bold text-white">4.2 <span className="text-sm font-normal">m</span> <span className="text-xs font-mono text-emerald-400 font-semibold">↓ -41.2%</span></p>
           <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
             <span>Baseline: 64.0m</span>
-            <span className="text-cyan-400 font-bold">Automated Runbooks</span>
+            <span className="text-blue-400 font-bold">Automated Runbooks</span>
           </div>
         </div>
 
         <div className="cyber-card p-4 rounded-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
             <span className="text-[11px] font-mono font-semibold uppercase">REMEDIATION VELOCITY</span>
-            <Zap size={13} className="text-cyan-400" />
+            <Zap size={13} className="text-blue-400" />
           </div>
           <p className="font-heading text-2xl font-bold text-emerald-400">93.3% <span className="text-xs font-mono text-slate-400">+6.8%</span></p>
           <span className="text-[10px] text-slate-400 font-mono mt-1 block">28 of 30 Executions (2 Auto, 2 Rollbacks)</span>
@@ -122,7 +122,7 @@ export const ReportsPage = () => {
             <span className="text-[11px] font-mono font-semibold uppercase">SECURITY RESOLUTION RATE</span>
             <Shield size={13} className="text-purple-400" />
           </div>
-          <p className="font-heading text-2xl font-bold text-white">82.4% <span className="text-xs font-mono text-cyan-400">Active</span></p>
+          <p className="font-heading text-2xl font-bold text-white">82.4% <span className="text-xs font-mono text-blue-400">Active</span></p>
           <span className="text-[10px] text-slate-400 font-mono mt-1 block">14 of 17 Cleared • 3 In-Triaging</span>
         </div>
 
@@ -153,7 +153,7 @@ export const ReportsPage = () => {
           <div className="cyber-card p-4 rounded-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-[10px] font-mono mb-2">
-                <span className="text-cyan-400 font-bold">v2.4 GA</span>
+                <span className="text-blue-400 font-bold">v2.4 GA</span>
                 <span className="cyber-badge badge-emerald text-[8px]">READY</span>
               </div>
               <h3 className="font-heading text-sm font-bold text-white">Operational Health & Reliability Report</h3>
@@ -167,7 +167,7 @@ export const ReportsPage = () => {
             </div>
             <button
               onClick={() => handleDownload('Operational Health Report', 'PDF')}
-              className="w-full btn-cyber-dark text-xs justify-center py-2 mt-4 hover:border-cyan-500/50"
+              className="w-full btn-cyber-dark text-xs justify-center py-2 mt-4 hover:border-blue-500/40"
             >
               <Download size={13} />
               <span>Download PDF / CSV</span>
@@ -268,10 +268,10 @@ export const ReportsPage = () => {
           <div style={{ width: '100%', height: 190 }}>
             <ResponsiveContainer>
               <BarChart data={weeklyDistributionData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="week" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="week" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
                 <Legend wrapperStyle={{ fontSize: '10px', fontFamily: 'JetBrains Mono' }} />
                 <Bar dataKey="critical" stackId="a" fill="#ef4444" name="Critical" />
                 <Bar dataKey="high" stackId="a" fill="#f59e0b" name="High" />
@@ -299,12 +299,12 @@ export const ReportsPage = () => {
           <div style={{ width: '100%', height: 190 }}>
             <ResponsiveContainer>
               <LineChart data={convergenceData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="day" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} domain={[0, 25]} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="day" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} domain={[0, 25]} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
                 <Legend wrapperStyle={{ fontSize: '10px', fontFamily: 'JetBrains Mono' }} />
-                <Line type="monotone" dataKey="detected" stroke="#00f0ff" strokeWidth={2.5} dot={{ r: 3 }} name="Detected (17)" />
+                <Line type="monotone" dataKey="detected" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 3 }} name="Detected (17)" />
                 <Line type="monotone" dataKey="remediated" stroke="#10b981" strokeWidth={2.5} dot={{ r: 3 }} name="Remediated (14)" />
               </LineChart>
             </ResponsiveContainer>

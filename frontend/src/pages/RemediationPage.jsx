@@ -105,16 +105,16 @@ export const RemediationPage = () => {
         <div className="cyber-card p-4 rounded-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
             <span className="text-[11px] font-mono font-semibold uppercase">ACTIVE RUNBOOKS</span>
-            <Play size={13} className="text-cyan-400" />
+            <Play size={13} className="text-blue-400" />
           </div>
-          <p className="font-heading text-2xl font-bold text-white">42 <span className="text-xs font-mono text-cyan-400">+6 deployed</span></p>
+          <p className="font-heading text-2xl font-bold text-white">42 <span className="text-xs font-mono text-blue-400">+6 deployed</span></p>
           <span className="text-[10px] text-slate-500 font-mono mt-1 block">Multi-cloud orchestrated auto-fixes</span>
         </div>
 
         <div className="cyber-card p-4 rounded-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
             <span className="text-[11px] font-mono font-semibold uppercase">1-CLICK EXECUTION RATE</span>
-            <Zap size={13} className="text-cyan-400" />
+            <Zap size={13} className="text-blue-400" />
           </div>
           <p className="font-heading text-2xl font-bold text-emerald-400">93.3% <span className="text-xs font-mono text-slate-400">+2.1%</span></p>
           <span className="text-[10px] text-slate-500 font-mono mt-1 block">Zero regression in last 1,420 runs</span>
@@ -137,7 +137,7 @@ export const RemediationPage = () => {
           <p className="font-heading text-base font-bold text-emerald-400">ARMED & GUARDED</p>
           <div className="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
             <span>Egress Policy: STRICT</span>
-            <span className="text-cyan-400">BBR Tunnels Up</span>
+            <span className="text-blue-400">BBR Tunnels Up</span>
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@ export const RemediationPage = () => {
           <div className="cyber-card p-4 rounded-xl">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold text-white uppercase font-mono flex items-center gap-1.5">
-                <Wrench size={14} className="text-cyan-400" />
+                <Wrench size={14} className="text-blue-400" />
                 Queue & Approvals
               </span>
               <span className="cyber-badge badge-rose text-[9px]">2 URGENT</span>
@@ -161,12 +161,12 @@ export const RemediationPage = () => {
                 onClick={() => setSelectedJob('REM-109')}
                 className={`p-3 rounded-lg border cursor-pointer transition-all ${
                   selectedJob === 'REM-109'
-                    ? 'bg-cyan-950/40 border-cyan-500/60 shadow-lg shadow-cyan-500/10'
+                    ? 'bg-blue-500/10 border-blue-500/40'
                     : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-cyan-400 font-bold text-xs">REM-109</span>
+                  <span className="font-mono text-blue-400 font-bold text-xs">REM-109</span>
                   <span className="cyber-badge badge-rose text-[8px]">HIGH RISK</span>
                 </div>
                 <p className="text-xs font-semibold text-slate-100">Restart cloudshield-api & Probe</p>
@@ -182,12 +182,12 @@ export const RemediationPage = () => {
                 onClick={() => setSelectedJob('REM-110')}
                 className={`p-3 rounded-lg border cursor-pointer transition-all ${
                   selectedJob === 'REM-110'
-                    ? 'bg-cyan-950/40 border-cyan-500/60 shadow-lg shadow-cyan-500/10'
+                    ? 'bg-blue-500/10 border-blue-500/40'
                     : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-cyan-400 font-bold text-xs">REM-110</span>
+                  <span className="font-mono text-blue-400 font-bold text-xs">REM-110</span>
                   <span className="cyber-badge badge-amber text-[8px]">MEDIUM</span>
                 </div>
                 <p className="text-xs font-semibold text-slate-100">Rotate AWS STS Bastion Tokens</p>
@@ -216,7 +216,7 @@ export const RemediationPage = () => {
                 IMPACTED TARGET TOPOLOGY
               </span>
               <div className="p-2.5 rounded bg-slate-900 border border-slate-800">
-                <p className="text-cyan-300 font-semibold">ingress-nginx-lb-04</p>
+                <p className="text-blue-400 font-semibold">ingress-nginx-lb-04</p>
                 <p className="text-[10px] text-slate-400 mt-0.5">Cluster node ip-10-240-8-12</p>
               </div>
             </div>
@@ -225,11 +225,11 @@ export const RemediationPage = () => {
 
         {/* Column 2: Approvals Workspace */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="cyber-card p-5 rounded-xl border-cyan-500/30">
+          <div className="cyber-card p-5 rounded-xl border-blue-500/25">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-cyan-400 text-sm">REM-109</span>
+                  <span className="font-mono font-bold text-blue-400 text-sm">REM-109</span>
                   <span className="text-xs font-mono text-slate-400">INC-8041-HOTFIX</span>
                 </div>
                 <h2 className="font-heading text-lg font-bold text-white mt-0.5">
@@ -256,14 +256,14 @@ export const RemediationPage = () => {
                 <div className={`p-2 rounded border transition-all ${
                   statusState === 'COMPLETED'
                     ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300'
-                    : 'bg-cyan-950/60 border-cyan-400 text-cyan-300 shadow-sm shadow-cyan-400/30'
+                    : 'bg-blue-500/10 border-blue-500 text-blue-400'
                 }`}>
-                  <FileCheck size={12} className="mx-auto mb-1 text-cyan-400" />
+                  <FileCheck size={12} className="mx-auto mb-1 text-blue-400" />
                   <span>3. Sign-Off</span>
                 </div>
                 <div className={`p-2 rounded border ${
                   statusState === 'EXECUTING'
-                    ? 'bg-cyan-950/60 border-cyan-400 text-cyan-300 animate-pulse'
+                    ? 'bg-blue-500/10 border-blue-500 text-blue-400 animate-pulse'
                     : statusState === 'COMPLETED'
                     ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300'
                     : 'bg-slate-900 border-slate-800 text-slate-500'
@@ -302,7 +302,7 @@ export const RemediationPage = () => {
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-rose-400 font-bold">1.82 GB (Leak)</span>
                     <ArrowRight size={12} className="text-slate-600" />
-                    <span className="text-cyan-400 font-bold">240 MB Boot</span>
+                    <span className="text-blue-400 font-bold">240 MB Boot</span>
                   </div>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export const RemediationPage = () => {
                 </span>
                 <button
                   onClick={handleCopyCmd}
-                  className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 text-[11px]"
+                  className="text-blue-400 hover:text-blue-400 flex items-center gap-1 text-[11px]"
                 >
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -337,7 +337,7 @@ export const RemediationPage = () => {
                   type="checkbox"
                   checked={checks.drain}
                   onChange={(e) => setChecks({ ...checks, drain: e.target.checked })}
-                  className="rounded border-slate-700 bg-slate-900 text-cyan-500"
+                  className="rounded border-slate-700 bg-slate-900 text-blue-500"
                 />
                 <span>Drain ingress traffic to failover replica pod-02b</span>
               </label>
@@ -347,7 +347,7 @@ export const RemediationPage = () => {
                   type="checkbox"
                   checked={checks.snapshot}
                   onChange={(e) => setChecks({ ...checks, snapshot: e.target.checked })}
-                  className="rounded border-slate-700 bg-slate-900 text-cyan-500"
+                  className="rounded border-slate-700 bg-slate-900 text-blue-500"
                 />
                 <span>Snapshot container RAM memory dump for SecOps forensics</span>
               </label>
@@ -357,7 +357,7 @@ export const RemediationPage = () => {
                   type="checkbox"
                   checked={checks.hardwareSign}
                   onChange={(e) => setChecks({ ...checks, hardwareSign: e.target.checked })}
-                  className="rounded border-slate-700 bg-slate-900 text-cyan-500"
+                  className="rounded border-slate-700 bg-slate-900 text-blue-500"
                 />
                 <span>Sign cryptographic payload with hardware security token</span>
               </label>
@@ -372,7 +372,7 @@ export const RemediationPage = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -387,7 +387,7 @@ export const RemediationPage = () => {
               <button
                 onClick={handleApproveAndExecute}
                 disabled={executing || statusState === 'COMPLETED'}
-                className="btn-cyan text-xs font-bold py-2 px-4 shadow-lg shadow-cyan-500/25 flex-1 justify-center"
+                className="btn-primary text-xs font-bold py-2 px-4 flex-1 justify-center"
               >
                 {executing ? (
                   <RotateCw size={14} className="animate-spin" />
@@ -413,7 +413,7 @@ export const RemediationPage = () => {
           <div className="cyber-card p-4 rounded-xl flex flex-col h-full min-h-[520px]">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <TerminalIcon size={16} className="text-cyan-400" />
+                <TerminalIcon size={16} className="text-blue-400" />
                 <div>
                   <h3 className="font-heading text-xs font-bold text-white uppercase font-mono tracking-wider">
                     DOCKER DAEMON TTY
@@ -437,8 +437,8 @@ export const RemediationPage = () => {
                       : log.tag === 'AWAIT'
                       ? 'text-amber-400'
                       : log.tag === 'VERIFIED'
-                      ? 'text-cyan-300'
-                      : 'text-cyan-400'
+                      ? 'text-blue-400'
+                      : 'text-blue-400'
                   }`}>
                     [{log.tag}]
                   </span>

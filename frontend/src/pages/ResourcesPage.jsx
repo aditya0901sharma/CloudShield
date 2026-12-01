@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { resourcesApi, monitoringApi } from '../services/api';
 import {
   Server,
@@ -133,12 +133,12 @@ export const ResourcesPage = () => {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
             <span className="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">
               MULTI-CLOUD INGESTION BUS
             </span>
             <span className="text-slate-600">/</span>
-            <span className="text-xs font-mono text-cyan-400">50,812 Monitored Endpoints Synchronized</span>
+            <span className="text-xs font-mono text-blue-400">50,812 Monitored Endpoints Synchronized</span>
           </div>
           <h1 className="font-heading text-2xl font-bold text-white tracking-tight mt-1">
             Cloud Asset Registry & Blast Radius
@@ -160,7 +160,7 @@ export const ResourcesPage = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="cyber-card p-4 rounded-xl">
           <span className="text-[11px] font-mono text-slate-400 block mb-1">TOTAL DISCOVERED ASSETS</span>
-          <p className="font-heading text-2xl font-bold text-white">50.8k <span className="text-xs font-mono text-cyan-400 font-semibold">+412</span></p>
+          <p className="font-heading text-2xl font-bold text-white">50.8k <span className="text-xs font-mono text-blue-400 font-semibold">+412</span></p>
           <span className="text-[10px] text-slate-500 font-mono">Across 6 multi-cloud federations</span>
         </div>
 
@@ -219,7 +219,7 @@ export const ResourcesPage = () => {
         <div className="lg:col-span-7 cyber-card rounded-xl overflow-hidden">
           <div className="p-4 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Server size={16} className="text-cyan-400" />
+              <Server size={16} className="text-blue-400" />
               <h3 className="font-heading text-sm font-bold text-white uppercase font-mono">Cloud Asset Registry</h3>
             </div>
             <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
@@ -246,7 +246,7 @@ export const ResourcesPage = () => {
                     <tr
                       key={row.id}
                       onClick={() => setSelectedNode(row.id)}
-                      className={`cursor-pointer transition-colors ${isSelected ? 'bg-cyan-950/40 border-l-2 border-l-cyan-400' : ''}`}
+                      className={`cursor-pointer transition-colors ${isSelected ? 'bg-blue-500/10 border-l-2 border-l-blue-500' : ''}`}
                     >
                       <td>
                         <p className="font-mono font-bold text-slate-200 text-xs">{row.id}</p>
@@ -268,7 +268,7 @@ export const ResourcesPage = () => {
                       </td>
                       <td>
                         <span className="flex items-center gap-1.5 font-mono text-xs">
-                          <span className={`w-2 h-2 rounded-full ${row.threatType === 'rose' ? 'bg-rose-400 animate-ping' : row.threatType === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}`}></span>
+                          <span className={`w-2 h-2 rounded-full ${row.threatType === 'rose' ? 'bg-rose-400' : row.threatType === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}`}></span>
                           <span className={row.threatType === 'rose' ? 'text-rose-300' : row.threatType === 'amber' ? 'text-amber-300' : 'text-emerald-300'}>
                             {row.threatState}
                           </span>
@@ -284,10 +284,10 @@ export const ResourcesPage = () => {
 
         {/* Right: Live Telemetry & Anomaly Inspector */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="cyber-card p-5 rounded-xl border-cyan-500/30">
+          <div className="cyber-card p-5 rounded-xl border-blue-500/25">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div>
-                <span className="text-[10px] font-mono text-cyan-400 block tracking-widest font-bold">
+                <span className="text-[10px] font-mono text-blue-400 block tracking-widest font-bold">
                   CONTAINER NODE TELEMETRY
                 </span>
                 <h3 className="font-heading text-base font-bold text-white mt-0.5">{selectedNode}</h3>
@@ -326,7 +326,7 @@ export const ResourcesPage = () => {
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 block">CLUSTER NODE</span>
-                <span className="text-cyan-400 font-bold">local-lab-worker-01</span>
+                <span className="text-blue-400 font-bold">local-lab-worker-01</span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 block">SERVICE TARGET</span>
@@ -356,10 +356,10 @@ export const ResourcesPage = () => {
 
               <div className="flex items-center justify-between text-xs font-mono pt-2">
                 <span className="text-slate-400 font-semibold">Memory Resident Set (74%)</span>
-                <span className="text-cyan-400 font-bold">2.96 GB / 4.0 GB</span>
+                <span className="text-blue-400 font-bold">2.96 GB / 4.0 GB</span>
               </div>
               <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div className="h-full bg-cyan-400 rounded-full" style={{ width: '74%' }}></div>
+                <div className="h-full bg-blue-500 rounded-full" style={{ width: '74%' }}></div>
               </div>
             </div>
 
@@ -384,7 +384,7 @@ export const ResourcesPage = () => {
               </div>
 
               {actionMessage && (
-                <div className="p-2 rounded bg-cyan-950/80 border border-cyan-500/50 text-[11px] font-mono text-cyan-200 mb-2">
+                <div className="p-2 rounded bg-blue-500/10 border border-blue-500/40 text-[11px] font-mono text-blue-300 mb-2">
                   {actionMessage}
                 </div>
               )}
@@ -393,7 +393,7 @@ export const ResourcesPage = () => {
                 <button
                   onClick={() => handleExecuteAction('Restart Test Container')}
                   disabled={actionLoading}
-                  className="btn-cyber-dark text-[11px] justify-center py-2 hover:border-cyan-500/60"
+                  className="btn-cyber-dark text-[11px] justify-center py-2 hover:border-blue-500/40"
                 >
                   <RotateCw size={12} className={actionLoading ? 'animate-spin' : ''} />
                   <span>Restart</span>

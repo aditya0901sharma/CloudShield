@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Settings,
   Sliders,
@@ -101,7 +101,7 @@ export const SettingsPage = () => {
             onClick={() => setActiveTab(t.key)}
             className={`py-2 px-3 rounded-t-lg font-semibold flex items-center gap-2 transition-colors flex-shrink-0 ${
               activeTab === t.key
-                ? 'bg-slate-900 text-cyan-400 border-t border-x border-slate-700'
+                ? 'bg-slate-900 text-blue-400 border-t border-x border-slate-700'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -139,7 +139,7 @@ export const SettingsPage = () => {
             </div>
             <div>
               <span className="text-[10px] text-slate-500 block uppercase">RULE EVAL PERIOD</span>
-              <span className="text-sm font-bold text-cyan-400">15.0 <span className="text-slate-400 text-xs">sec nominal</span></span>
+              <span className="text-sm font-bold text-blue-400">15.0 <span className="text-slate-400 text-xs">sec nominal</span></span>
               <span className="text-[9px] text-slate-500 block">Next: 3.8s</span>
             </div>
             <div>
@@ -159,11 +159,11 @@ export const SettingsPage = () => {
             <div className="p-3.5 rounded-lg bg-slate-900/50 border border-slate-800 space-y-2">
               <div className="flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2">
-                  <Cpu size={14} className="text-cyan-400" />
+                  <Cpu size={14} className="text-blue-400" />
                   <span className="font-semibold text-slate-200">CPU Sustained Saturation</span>
                   <span className="cyber-badge badge-rose text-[8px]">HIGHSEV</span>
                 </div>
-                <span className="font-bold text-cyan-400 text-sm">{cpuThreshold}%</span>
+                <span className="font-bold text-blue-400 text-sm">{cpuThreshold}%</span>
               </div>
               <input
                 type="range"
@@ -186,7 +186,7 @@ export const SettingsPage = () => {
                   <span className="font-semibold text-slate-200">Memory Cgroup Saturation</span>
                   <span className="cyber-badge badge-purple text-[8px]">AUTO-REMEDIATE</span>
                 </div>
-                <span className="font-bold text-cyan-400 text-sm">{memThreshold}%</span>
+                <span className="font-bold text-blue-400 text-sm">{memThreshold}%</span>
               </div>
               <input
                 type="range"
@@ -209,7 +209,7 @@ export const SettingsPage = () => {
                   <span className="font-semibold text-slate-200">Health Probe Failure</span>
                   <span className="cyber-badge badge-rose text-[8px]">CRITICAL SEV</span>
                 </div>
-                <span className="font-bold text-cyan-400 text-sm">{probeTimeout} ms</span>
+                <span className="font-bold text-blue-400 text-sm">{probeTimeout} ms</span>
               </div>
               <input
                 type="range"
@@ -263,7 +263,7 @@ export const SettingsPage = () => {
                   Multi-cloud identity trusts and zero-trust broker status.
                 </p>
               </div>
-              <Shield size={16} className="text-cyan-400" />
+              <Shield size={16} className="text-blue-400" />
             </div>
 
             {/* Connector 1: AWS */}
@@ -298,7 +298,7 @@ export const SettingsPage = () => {
               </p>
               <div className="flex justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-800/60">
                 <span>Ping: 22ms</span>
-                <span className="text-cyan-400">OIDC Federated</span>
+                <span className="text-blue-400">OIDC Federated</span>
               </div>
             </div>
 
@@ -306,7 +306,7 @@ export const SettingsPage = () => {
             <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-200 font-bold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                   Azure KeyVault Bridge
                 </span>
                 <span className="cyber-badge badge-cyan text-[8px]">ENCLAVE SECURE</span>

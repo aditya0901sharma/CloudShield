@@ -161,7 +161,7 @@ export const IncidentsPage = () => {
 
         <div className="cyber-card p-4 rounded-xl">
           <span className="text-[11px] font-mono text-slate-400 block mb-1">REMEDIATION READY</span>
-          <p className="font-heading text-2xl font-bold text-cyan-400">3 / 4 <span className="text-xs font-mono text-slate-400">75%</span></p>
+          <p className="font-heading text-2xl font-bold text-blue-400">3 / 4 <span className="text-xs font-mono text-slate-400">75%</span></p>
           <span className="text-[10px] text-emerald-400 font-mono mt-1 block">Ready for 1-click execution</span>
         </div>
       </div>
@@ -195,7 +195,7 @@ export const IncidentsPage = () => {
                   onClick={() => setFilterSeverity(tab.key)}
                   className={`py-1 rounded text-center font-semibold transition-all border ${
                     filterSeverity === tab.key
-                      ? tab.activeColor || 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50'
+                      ? tab.activeColor || 'bg-blue-500/15 text-blue-400 border-blue-500/40'
                       : 'border-slate-800 text-slate-400 hover:text-white'
                   }`}
                 >
@@ -218,7 +218,7 @@ export const IncidentsPage = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono text-cyan-400 font-bold text-xs">{inc.id}</span>
+                    <span className="font-mono text-blue-400 font-bold text-xs">{inc.id}</span>
                     <span className="text-[10px] text-slate-500 font-mono">{inc.time}</span>
                   </div>
 
@@ -239,7 +239,7 @@ export const IncidentsPage = () => {
 
           <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
             <span className="flex items-center gap-1.5">
-              <Zap size={14} className="text-cyan-400" />
+              <Zap size={14} className="text-blue-400" />
               Lab Cluster Node Ingress
             </span>
             <span className="cyber-badge badge-emerald text-[9px]">Normal Flow</span>
@@ -248,7 +248,7 @@ export const IncidentsPage = () => {
 
         {/* Right Column: Deep Investigation Workspace */}
         <div className="lg:col-span-8 space-y-4">
-          <div className="cyber-card p-6 rounded-xl border-cyan-500/30">
+          <div className="cyber-card p-6 rounded-xl border-blue-500/25">
             {/* Header */}
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-800 flex-wrap">
               <div>
@@ -268,7 +268,7 @@ export const IncidentsPage = () => {
 
               <button
                 onClick={() => navigate('/remediation')}
-                className="btn-cyan text-xs font-mono font-bold py-2 px-4 shadow-lg shadow-cyan-500/20"
+                className="btn-cyan text-xs font-mono font-bold py-2 px-4 shadow-lg shadow-sm"
               >
                 <Zap size={14} />
                 <span>Initiate {activeInc.jobId}</span>
@@ -298,25 +298,25 @@ export const IncidentsPage = () => {
             <div className="flex gap-4 border-b border-slate-800 mt-3 text-xs font-mono">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`pb-2 font-semibold transition-colors ${activeTab === 'overview' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-slate-400 hover:text-white'}`}
+                className={`pb-2 font-semibold transition-colors ${activeTab === 'overview' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'}`}
               >
                 Overview & Diagnostics
               </button>
               <button
                 onClick={() => setActiveTab('timeline')}
-                className={`pb-2 font-semibold transition-colors ${activeTab === 'timeline' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-slate-400 hover:text-white'}`}
+                className={`pb-2 font-semibold transition-colors ${activeTab === 'timeline' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'}`}
               >
                 Event Timeline
               </button>
               <button
                 onClick={() => setActiveTab('telemetry')}
-                className={`pb-2 font-semibold transition-colors ${activeTab === 'telemetry' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-slate-400 hover:text-white'}`}
+                className={`pb-2 font-semibold transition-colors ${activeTab === 'telemetry' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'}`}
               >
                 Telemetry & Logs
               </button>
               <button
                 onClick={() => setActiveTab('related')}
-                className={`pb-2 font-semibold transition-colors ${activeTab === 'related' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-slate-400 hover:text-white'}`}
+                className={`pb-2 font-semibold transition-colors ${activeTab === 'related' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'}`}
               >
                 Related Findings (1)
               </button>
@@ -326,10 +326,10 @@ export const IncidentsPage = () => {
             {activeTab === 'overview' && (
               <div className="space-y-4 pt-4">
                 {/* AI Root Cause Diagnostics */}
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 space-y-3">
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-blue-500/25 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white uppercase font-mono flex items-center gap-1.5">
-                      <Flame size={14} className="text-cyan-400" />
+                      <Flame size={14} className="text-blue-400" />
                       Automated Root Cause Diagnostics
                     </span>
                     <span className="cyber-badge badge-emerald text-[9px]">94% CONFIDENCE AI ENGINE</span>
@@ -338,7 +338,7 @@ export const IncidentsPage = () => {
                   <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-2">
                     <span className="text-[10px] text-slate-500 uppercase font-bold block">ROOT CAUSE HYPOTHESIS</span>
                     <p className="text-slate-200 leading-relaxed">
-                      Out-of-memory worker thread lock caused by unoptimized JSON log parser aggregation loop, leading to failed HTTP health probes at <code className="text-cyan-400 font-bold">/healthz</code>.
+                      Out-of-memory worker thread lock caused by unoptimized JSON log parser aggregation loop, leading to failed HTTP health probes at <code className="text-blue-400 font-bold">/healthz</code>.
                     </p>
                     <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px]">
                       <span className="text-slate-400">Prometheus Alert Triggered: <span className="text-rose-400 font-semibold">ServiceEndpointTimeout</span></span>
@@ -355,11 +355,11 @@ export const IncidentsPage = () => {
                     <div style={{ width: '100%', height: 140 }}>
                       <ResponsiveContainer>
                         <LineChart data={telemetrySnapshotData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                          <XAxis dataKey="time" stroke="#64748b" fontSize={10} tickLine={false} />
-                          <YAxis stroke="#64748b" fontSize={10} tickLine={false} />
-                          <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
-                          <Line type="monotone" dataKey="latency" stroke="#00f0ff" strokeWidth={2.5} dot={{ r: 2 }} name="Latency (ms)" />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                          <XAxis dataKey="time" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                          <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                          <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
+                          <Line type="monotone" dataKey="latency" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 2 }} name="Latency (ms)" />
                           <Line type="monotone" dataKey="errorRate" stroke="#f43f5e" strokeWidth={2} strokeDasharray="3 3" dot={false} name="Error Rate %" />
                         </LineChart>
                       </ResponsiveContainer>
@@ -376,7 +376,7 @@ export const IncidentsPage = () => {
                 <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3 font-mono text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white uppercase text-xs flex items-center gap-1.5">
-                      <Clock size={14} className="text-cyan-400" />
+                      <Clock size={14} className="text-blue-400" />
                       Chronological Incident Timeline
                     </span>
                     <span className="text-[10px] text-slate-500">UTC Timestamp sync</span>
@@ -390,7 +390,7 @@ export const IncidentsPage = () => {
                     </div>
 
                     <div className="relative">
-                      <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                      <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-blue-500"></span>
                       <p className="text-slate-200 font-semibold">10:48 UTC • Incident Auto-Created</p>
                       <p className="text-[11px] text-slate-400">Automated severity assigned as <code className="text-rose-400 font-bold">CRITICAL</code> based on tier-1 API service availability rules.</p>
                     </div>
@@ -398,13 +398,13 @@ export const IncidentsPage = () => {
                     <div className="relative">
                       <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
                       <p className="text-slate-200 font-semibold">10:52 UTC • Operator Triage</p>
-                      <p className="text-[11px] text-slate-400">Alex Rivera acknowledged incident, confirmed deadlock state, and matched automated runbook <code className="text-cyan-400 font-bold">PB-RESTART-04</code>.</p>
+                      <p className="text-[11px] text-slate-400">Alex Rivera acknowledged incident, confirmed deadlock state, and matched automated runbook <code className="text-blue-400 font-bold">PB-RESTART-04</code>.</p>
                     </div>
 
                     <div className="relative">
                       <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                       <p className="text-slate-200 font-semibold">10:58 UTC • Remediation Job Generated</p>
-                      <p className="text-[11px] text-slate-400">Remediation pipeline generated job <code className="text-cyan-400 font-bold">REM-109</code> (Graceful Docker container restart & health probe verification) ready for approval.</p>
+                      <p className="text-[11px] text-slate-400">Remediation pipeline generated job <code className="text-blue-400 font-bold">REM-109</code> (Graceful Docker container restart & health probe verification) ready for approval.</p>
                     </div>
                   </div>
                 </div>
@@ -424,7 +424,7 @@ export const IncidentsPage = () => {
                     </p>
                     <button
                       onClick={() => navigate('/security')}
-                      className="text-cyan-400 hover:text-cyan-300 text-[10px] mt-2 block"
+                      className="text-blue-400 hover:text-blue-400 text-[10px] mt-2 block"
                     >
                       View Policy Finding in Security Posture &gt;
                     </button>
@@ -446,16 +446,16 @@ export const IncidentsPage = () => {
                 </div>
 
                 {/* Recommended Recovery Action Banner */}
-                <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-950/60 to-slate-900/90 border border-cyan-500/50 flex items-center justify-between flex-wrap gap-4">
+                <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between flex-wrap gap-4">
                   <div>
-                    <span className="text-[10px] font-mono text-cyan-400 font-bold tracking-wider uppercase block">
+                    <span className="text-[10px] font-mono text-blue-400 font-bold tracking-wider uppercase block">
                       RECOMMENDED RECOVERY ACTION
                     </span>
                     <p className="text-sm font-bold text-white mt-0.5">
                       Restart test container cloudshield-api and execute automated post-start health probe at /healthz.
                     </p>
                     <p className="text-[11px] text-slate-400 font-mono mt-0.5">
-                      Playbook: <code className="text-cyan-300 font-bold">PB-RESTART-04</code> • Estimated duration: <span className="text-emerald-400">~8 seconds</span>
+                      Playbook: <code className="text-blue-400 font-bold">PB-RESTART-04</code> • Estimated duration: <span className="text-emerald-400">~8 seconds</span>
                     </p>
                   </div>
 
@@ -465,7 +465,7 @@ export const IncidentsPage = () => {
                     </button>
                     <button
                       onClick={() => navigate('/remediation')}
-                      className="btn-cyan text-xs font-bold py-2 px-4 shadow-lg shadow-cyan-500/30"
+                      className="btn-primary text-xs font-bold py-2 px-4"
                     >
                       <Zap size={14} />
                       <span>Approve & Run Remediation</span>

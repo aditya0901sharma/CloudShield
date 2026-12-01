@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -100,7 +100,7 @@ export const MonitoringPage = () => {
               <button
                 key={t}
                 onClick={() => setTimeWindow(t)}
-                className={`px-3 py-1 rounded font-semibold transition-colors ${timeWindow === t ? 'bg-cyan-500 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'}`}
+                className={`px-3 py-1 rounded font-semibold transition-colors ${timeWindow === t ? 'bg-blue-600 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'}`}
               >
                 {t}
               </button>
@@ -200,10 +200,10 @@ export const MonitoringPage = () => {
                     <stop offset="95%" stopColor="#ef4444" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="time" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} domain={[0, 100]} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="time" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} domain={[0, 100]} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
                 <Line type="monotone" dataKey="threshold" stroke="#ef4444" strokeDasharray="4 4" dot={false} strokeWidth={1.5} />
                 <Area type="monotone" dataKey="cpu" stroke="#f43f5e" strokeWidth={2.5} fill="url(#cpuRoseGradient)" />
               </AreaChart>
@@ -239,10 +239,10 @@ export const MonitoringPage = () => {
                     <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="time" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} domain={[0, 6.5]} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="time" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} domain={[0, 6.5]} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
                 <Area type="monotone" dataKey="used" stroke="#10b981" strokeWidth={2.5} fill="url(#memEmeraldGradient)" />
               </AreaChart>
             </ResponsiveContainer>
@@ -257,7 +257,7 @@ export const MonitoringPage = () => {
           <div className="flex items-center justify-between mb-3">
             <div>
               <div className="flex items-center gap-2">
-                <TrendingUp size={15} className="text-cyan-400" />
+                <TrendingUp size={15} className="text-blue-400" />
                 <h3 className="font-heading text-sm font-bold text-white uppercase font-mono">
                   Throughput & HTTP 5xx
                 </h3>
@@ -270,15 +270,15 @@ export const MonitoringPage = () => {
           <div style={{ width: '100%', height: 180 }}>
             <ResponsiveContainer>
               <BarChart data={throughputData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="time" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="time" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
                 <Bar dataKey="rps" fill="#0284c7" radius={[4, 4, 0, 0]} name="Throughput (rps)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] font-mono text-cyan-400 mt-2">Peak error rate correlates with worker pool threadlock</p>
+          <p className="text-[10px] font-mono text-blue-400 mt-2">Peak error rate correlates with worker pool threadlock</p>
         </div>
 
         {/* Chart 4: Latency Percentiles (p50, p90, p99) */}
@@ -299,18 +299,18 @@ export const MonitoringPage = () => {
           <div style={{ width: '100%', height: 180 }}>
             <ResponsiveContainer>
               <LineChart data={latencyData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
-                <XAxis dataKey="time" stroke="#64748b" fontSize={10} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={10} tickLine={false} domain={[0, 450]} />
-                <Tooltip contentStyle={{ backgroundColor: '#0a101f', border: '1px solid #334155', borderRadius: '8px', fontSize: '11px' }} />
-                <Line type="monotone" dataKey="p50" stroke="#00f0ff" strokeWidth={2} dot={false} name="p50 (86ms)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="time" stroke="var(--chart-tick)" fontSize={10} tickLine={false} />
+                <YAxis stroke="var(--chart-tick)" fontSize={10} tickLine={false} domain={[0, 450]} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--tooltip-border)', borderRadius: '8px', fontSize: '11px', color: 'var(--tooltip-text)' }} />
+                <Line type="monotone" dataKey="p50" stroke="#3b82f6" strokeWidth={2} dot={false} name="p50 (86ms)" />
                 <Line type="monotone" dataKey="p90" stroke="#6366f1" strokeWidth={2} dot={false} name="p90 (198ms)" />
                 <Line type="monotone" dataKey="p99" stroke="#f43f5e" strokeWidth={2.5} dot={{ r: 3 }} name="p99 (410ms)" />
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-2">
-            <span className="text-cyan-400">p50: 86ms (Nominal)</span>
+            <span className="text-blue-400">p50: 86ms (Nominal)</span>
             <span className="text-indigo-400">p90: 198ms</span>
             <span className="text-rose-400">p99: 410ms (SLA Breach)</span>
           </div>
@@ -321,14 +321,14 @@ export const MonitoringPage = () => {
       <div className="cyber-card p-5 rounded-xl">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Terminal size={16} className="text-cyan-400" />
+            <Terminal size={16} className="text-blue-400" />
             <h3 className="font-heading text-sm font-bold text-white uppercase font-mono">
               Alert Diagnostics (PromQL Inspect)
             </h3>
           </div>
           <button
             onClick={() => setPromqlModalOpen(!promqlModalOpen)}
-            className="text-xs font-mono text-cyan-400 hover:text-cyan-300"
+            className="text-xs font-mono text-blue-400 hover:text-blue-400"
           >
             {promqlModalOpen ? 'Hide Query Console' : 'Open PromQL Console'}
           </button>
@@ -340,7 +340,7 @@ export const MonitoringPage = () => {
               type="text"
               value={promqlQuery}
               onChange={(e) => setPromqlQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs font-mono text-cyan-300 focus:outline-none"
+              className="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs font-mono text-blue-400 focus:outline-none"
             />
             <div className="flex justify-end gap-2 text-xs font-mono">
               <button className="btn-cyan text-[11px] py-1 px-3">Execute Query</button>
