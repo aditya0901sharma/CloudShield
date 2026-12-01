@@ -21,9 +21,9 @@ const ProtectedLayout = ({ children }) => {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary)' }}>
-        <div className="text-center font-mono space-y-2">
-          <div className="w-8 h-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin mx-auto"></div>
-          <p className="text-cyan-400 text-xs">Attesting Secure Enclave Session...</p>
+        <div className="text-center font-mono space-y-2.5">
+          <div className="w-7 h-7 rounded-full border-2 border-blue-500 border-t-transparent animate-spin mx-auto"></div>
+          <p className="text-slate-400 text-xs">Verifying session...</p>
         </div>
       </div>
     );
